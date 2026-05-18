@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte de Avance y Plan de Recuperación - NEOA CRP Amuay | ALKA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CONFIGURACIÓN BASE ESTILO CORPORATIVO/INGENIERÍA */
+        * { box-sizing: border-box; }
+        body {
+            background-color: #eef2f5;
+            display: grid;
+            gap: 40px;
+            grid-template-columns: 1fr;
+            margin: 0;
+            min-height: 100vh;
+            place-items: center;
+            padding: 40px 0;
+        }
+
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            font-family: 'Open Sans', sans-serif;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            padding: 45px 60px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-radius: 6px;
+        }
+
+        /* DISEÑO DE FONDO Y BORDES */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 450px;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.03) 0%, rgba(30, 64, 175, 0.08) 100%);
+            z-index: 0;
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+        }
+
+        /* HEADER & LOGOS */
+        .slide-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            width: 100%;
+            z-index: 10;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 15px;
+        }
+
+        .alka-logo-container {
+            background-color: #ffffff;
+            padding: 5px;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .alka-logo-img {
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .alka-logo-img-large {
+            height: 150px;
+            object-fit: contain;
+            margin-bottom: 30px;
+            background-color: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3 { 
+            font-family: 'Montserrat', sans-serif; 
+            color: #1e3a8a; 
+            margin: 0; 
+            z-index: 1;
+        }
+        
+        .slide-title {
+            font-size: 32px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            width: 100%;
+        }
+
+        p, li, td, th { font-size: 17px; color: #334155; line-height: 1.6; }
+
+        .content-area {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 100%;
+            z-index: 1;
+        }
+
+        /* LAYOUTS ESPECÍFICOS */
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; width: 100%; }
+        
+        .highlight-numbers { display: flex; justify-content: space-around; align-items: center; width: 100%; }
+        .stat-card { text-align: center; background: #f8fafc; padding: 35px; border-radius: 8px; border-top: 5px solid #1e3a8a; width: 30%; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .stat-number { font-size: 68px; font-weight: 800; color: #1e3a8a; display: block; margin-bottom: 5px; }
+        .stat-label { font-size: 18px; color: #64748b; font-weight: 700; text-transform: uppercase;}
+
+        .tiled-content { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; width: 100%; }
+        .tile { background: #ffffff; padding: 25px; border-radius: 8px; border: 1px solid #e2e8f0; border-left: 5px solid #3b82f6; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .tile .icon { font-size: 28px; color: #3b82f6; margin-bottom: 12px; }
+        .tile.decrease { border-left-color: #ef4444; }
+        .tile.decrease .icon { color: #ef4444; }
+        .tile.active { border-left-color: #10b981; }
+        .tile.active .icon { color: #10b981; }
+        .tile.extra { border-left-color: #f59e0b; }
+        .tile.extra .icon { color: #f59e0b; }
+        .tile h3 { font-size: 20px; margin-bottom: 8px; }
+        .tile p { font-size: 15px; margin: 0; }
+
+        .table-container { width: 100%; overflow: hidden; border-radius: 6px; border: 1px solid #cbd5e1; }
+        table { width: 100%; border-collapse: collapse; background: white; }
+        th { background: #1e3a8a; color: white; padding: 12px 15px; text-align: left; font-size: 15px; text-transform: uppercase; letter-spacing: 0.5px; }
+        td { padding: 10px 15px; border-bottom: 1px solid #e2e8f0; font-size: 14px; }
+        tr:nth-child(even) { background: #f1f5f9; }
+        tr { transition: background-color 0.15s ease; }
+        tbody tr:hover { background-color: #e2e8f0 !important; cursor: default; }
+        .val-up { color: #059669; font-weight: 700; }
+        .val-down { color: #dc2626; font-weight: 700; }
+        .val-active { color: #0284c7; font-weight: 700; }
+        .val-extra { color: #d97706; font-weight: 700; }
+
+        /* TABLA DENSA PARA LA DIAPOSITIVA DE DATOS COMPLETOS */
+        .table-container.dense { overflow: hidden; border-bottom: 2px solid #1e3a8a; }
+        .table-container.dense table th { padding: 4px 2px; font-size: 9px; position: sticky; top: 0; z-index: 2; }
+        .table-container.dense table td { padding: 2px 3px; font-size: 8.5px; line-height: 1.05; }
+        .table-container.dense table td:nth-child(2) { max-width: 350px; white-space: normal; }
+
+        /* TABLA EXTRAS - Tabla específica para partidas extras */
+        .table-extras th { background: #d97706; padding: 8px 12px; font-size: 14px; }
+        .table-extras tr:nth-child(even) { background: #fef3c7; }
+        .table-extras tbody tr:hover { background-color: #fde68a !important; }
+        .table-extras td { font-size: 11.5px; padding: 5px 12px; line-height: 1.2; }
+        .table-extras td.code { text-align: center; font-weight: 700; color: #92400e; }
+        .table-extras td.qty { text-align: right; font-weight: 700; color: #15803d; background: #dcfce7; }
+
+        /* GALERIA DE FOTOS NEOA */
+        .photo-gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; width: 100%; height: 350px; }
+        .photo { border-radius: 6px; background-size: cover; background-position: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative; }
+        .photo-label { position: absolute; bottom: 0; left: 0; width: 100%; background: rgba(30, 58, 138, 0.85); color: white; padding: 8px; font-size: 13px; font-weight: 600; text-align: center; border-radius: 0 0 6px 6px; }
+
+        /* BLEED IMAGE LAYOUT */
+        .bleed-image-layout { display: grid; grid-template-columns: 3fr 2fr; padding: 0; align-items: stretch; }
+        .bleed-content { padding: 60px; display: flex; flex-direction: column; justify-content: center; height: 100%; background: #ffffff; z-index: 2; }
+        .bleed-image { width: 100%; height: 100%; object-fit: cover; }
+        .cover-subtitle { font-size: 20px; color: #64748b; font-weight: 600; text-transform: uppercase; margin-bottom: 10px; }
+        .cover-title { font-size: 54px; line-height: 1.1; margin-bottom: 20px; color: #1e3a8a; }
+
+        .total-box { background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%); color: white; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2); }
+        .total-box h1 { color: #10b981; font-size: 80px; margin: 10px 0; }
+
+        /* SECCIÓN DESTACADA AVISO EXTRAS */
+        .extras-banner {
+            background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 12px;
+            box-shadow: 0 6px 18px rgba(217, 119, 6, 0.25);
+        }
+        .extras-banner i { font-size: 32px; }
+        .extras-banner h3 { color: white; font-size: 20px; margin-bottom: 3px; }
+        .extras-banner p { color: #fff7ed; font-size: 14px; margin: 0; }
+
+        .reason-card {
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 12px 16px;
+            border: 1px solid #fed7aa;
+            border-left: 5px solid #f59e0b;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .reason-card .num {
+            background: #f59e0b;
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 22px;
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .reason-card h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            margin: 0 0 6px 0;
+            color: #92400e;
+            font-weight: 700;
+        }
+        .reason-card p { font-size: 13px; margin: 0; line-height: 1.5; }
+
+        /* ESTILO TABLAS DE NOVEDADES SEMANALES */
+        .table-novedades th { background: #ef4444; font-size: 13px; }
+        .table-novedades td { font-size: 11px; vertical-align: top; }
+        .semana-label { background: #1e3a8a; color: white; font-weight: bold; text-align: center; width: 100px; }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden; 
+            padding: 0; 
+            margin: 0;
+            width: 100vw;
+        }
+
+        .slide-container { display: none; will-change: transform, opacity; }
+        .slide-container.active-slide { display: flex; animation: slideIn 0.7s forwards; }
+        .slide-container.active-slide.bleed-image-layout { display: grid; }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: scale(0.97) translateY(15px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #1e3a8a;
+            color: white;
+            border: none;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0.6;
+        }
+        .nav-btn:hover { background: #0f172a; opacity: 1; transform: translateY(-50%) scale(1.1); }
+        #prevBtn { left: 30px; }
+        #nextBtn { right: 30px; }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            right: 40px;
+            background: rgba(255,255,255,0.9);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            color: #1e3a8a;
+            font-weight: 700;
+            font-size: 14px;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        #pdfBtn {
+            position: fixed;
+            bottom: 30px;
+            left: 40px;
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        @media print {
+            .nav-btn, .slide-counter, #pdfBtn { display: none !important; }
+            body { background: white !important; display: block; }
+            .slide-container { display: flex !important; page-break-after: always !important; width: 100% !important; height: 100vh !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container bleed-image-layout" id="slide1">
+        <div class="bleed-content">
+            <img src="alka.png" alt="Logo ALKA Remodelaciones" class="alka-logo-img-large">
+            <p class="cover-subtitle">Reporte de Avance Oficial</p>
+            <h1 class="cover-title">Adecuación y Modernización de Espacios NEOA</h1>
+            <p style="font-size: 20px; margin-bottom: 5px;"><strong>Cliente:</strong> PDVSA - CRP Amuay</p>
+            <p style="font-size: 20px; margin-bottom: 5px;"><strong>Ubicación:</strong> Edificio Sede Administrativo Amuay (NEOA)</p>
+            <p style="font-size: 20px; color: #ef4444; font-weight: bold; margin-top: 20px;"><i class="fa-regular fa-calendar"></i> 16 mayo de 2026</p>
+        </div>
+        <img src="4.png" alt="Ingeniería y Planos" class="bleed-image">
+    </div>
+
+    <div class="slide-container" id="slide2">
+        <div class="slide-header">
+            <h2 class="slide-title">Resumen Ejecutivo del Proyecto</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div class="highlight-numbers">
+                <div class="stat-card">
+                    <span class="stat-number">18,6%</span>
+                    <span class="stat-label">Avance Físico Actual</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">26</span>
+                    <span class="stat-label">Partidas Intervenidas</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">$149k</span>
+                    <span class="stat-label">Inversión Ejecutada</span>
+                </div>
+            </div>
+            <div style="margin-top: 40px; background: #e0f2fe; padding: 20px; border-left: 6px solid #0284c7; border-radius: 4px;">
+                <h3 style="font-size: 18px; margin-bottom: 10px; color: #0369a1;"><i class="fa-solid fa-circle-info"></i> Nota Estratégica de Ejecución</h3>
+                <p style="margin: 0; font-size: 16px;">La fase actual de la obra en el NEOA ha superado con éxito la etapa de desmontaje y demolición inicial. Actualmente, el enfoque principal de <strong>ALKA REMODELACIONES</strong> radica en el crecimiento de partidas clave de adecuación (instalaciones y revestimientos).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide14" style="background-color: #1e3a8a;">
+        <div class="content-area" style="align-items: center; text-align: center; color: white;">
+            <i class="fa-solid fa-clock-rotate-left" style="font-size: 100px; margin-bottom: 30px; color: #f59e0b;"></i>
+            <h1 style="color: white; font-size: 60px; text-transform: uppercase;">Análisis de Desviaciones</h1>
+            <p style="color: #cbd5e1; font-size: 24px; max-width: 800px;">Cronología de novedades presentadas durante las primeras 5 semanas de ejecución y factores de retraso detectados en sitio.</p>
+            <hr style="width: 100px; border: 3px solid #f59e0b; margin-top: 30px;">
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide15">
+        <div class="slide-header">
+            <h2 class="slide-title">Registro de Novedades (Semanas 1 a 5)</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div class="table-container">
+                <table class="table-novedades">
+                    <thead>
+                        <tr>
+                            <th style="width: 15%;">SEMANA / FECHA</th>
+                            <th style="width: 50%;">DETALLE DE NOVEDADES</th>
+                            <th style="width: 35%;">OBSERVACIONES / IMPACTO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="semana-label">SEMANA 1<br><small>11/05 al 18/05</small></td>
+                            <td>
+                                • Trámite de pases del personal demorado.<br>
+                                • Trámite de permisos de accesos diarios.<br>
+                                • Falta de aprobación de proyectos de techos.<br>
+                                • Falta de inspección SIHO-A y acceso a baños.
+                            </td>
+                            <td>
+                                <strong>Falla de Coordinador QAC:</strong> El inicio se vio comprometido por el personal de seguridad, permisologo y de calidad por parte de la empresa.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="semana-label">SEMANA 2<br><small>19/05 al 24/05</small></td>
+                            <td>
+                                • Retraso en pases y permisos de demolición en altura.<br>
+                                • Curso H2S para personal local insuficiente (Cursos H2S).<br>
+                                • Cortes de energía eléctrica en el edificio.<br>
+                                • Desniveles de piso no documentados (-1.5m / -0.05m).<br>
+                                • No hay permisos para trabajos en andamios.
+                            </td>
+                            <td>
+                                <strong>Prioridad Desmontaje:</strong> Se enfocó en techos para visualizar recorridos, pero los cortes eléctricos detuvieron herramientas.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="semana-label">SEMANA 3<br><small>25/05 al 01/06</small></td>
+                            <td>
+                                • Falta de aprobación del proyecto sanitario.<br>
+                                • Restricción de herramientas mecánicas de demolición.<br>
+                                • Hallazgo de paredes de concreto y escombros ocultos.<br>
+                                • Falta de personal calificado (albañiles).
+                            </td>
+                            <td>
+                                <strong>Dificultad Estructural:</strong> La demolición de piso se detuvo al encontrar muros de concreto no previstos.
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="semana-label">SEMANA 4 y 5<br><small>02/06 al 15/06</small></td>
+                            <td>
+                                • Retrasos continuos en pases de personal.<br>
+                                • Falta de personal calificado de la zona.<br>
+                                • Retrasos en permisos para Core Drill y trabajos en altura.<br>
+                                • Rechazo de arena lavada de la zona.
+                            </td>
+                            <td>
+                                <strong>Logística de Materiales:</strong> Se requiere arena lavada certificada (fuera de la zona) para avanzar revestimientos.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide17">
+        <div class="slide-header">
+            <h2 class="slide-title">Categorización de Causas del Retraso</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile" style="border-left-color: #f59e0b;">
+                    <div class="icon" style="color: #f59e0b;"><i class="fa-solid fa-file-circle-exclamation"></i></div>
+                    <h3>Aprobaciones Técnicas</h3>
+                    <p>La falta del proyecto de instalaciones mecánicas de ductos y la falta del proyecto de voz y data impiden el inicio de partidas de reconstrucción.</p>
+                </div>
+                <div class="tile" style="border-left-color: #3b82f6;">
+                    <div class="icon" style="color: #3b82f6;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h3>Vicios Ocultos</h3>
+                    <p>Muros de concreto y desniveles de piso no reflejados en planos As-Built requirieron cambios en la metodología de demolición.</p>
+                </div>
+                <div class="tile" style="border-left-color: #10b981;">
+                    <div class="icon" style="color: #10b981;"><i class="fa-solid fa-users-slash"></i></div>
+                    <h3>Mano de Obra Calificada</h3>
+                    <p>Baja disponibilidad de albañiles especializados en la zona y retrasos en cursos obligatorios de H2S para nuevos ingresos.</p>
+                </div>
+            </div>
+        </div>
+    </div>ss
+
+    <div class="slide-container" id="slide-contexto-adicional">
+        <div class="slide-header">
+            <h2 class="slide-title">Contexto Operativo y Transición</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div style="margin-top: 30px; display: flex; gap: 20px; width: 100%;">
+                <div style="flex: 1; background: #e0f2fe; padding: 35px; border-left: 8px solid #0284c7; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+                    <h3 style="font-size: 16px; margin-bottom: 8px; color: #0369a1;"><i class="fa-solid fa-handshake"></i> Sinergia y Desviación</h3>
+                    <p style="margin: 0; font-size: 16px; line-height: 1.7;">Hemos solventado estos retrasos y eventualidades de la mejor manera, siguiendo las normativas y requerimientos dados por PDVSA, quienes nos han prestado el mayor apoyo posible. A pesar de este esfuerzo conjunto, los retrasos han quedado claros y muestran cierta desviación en el porcentaje de avance.</p>
+                </div>
+                <div style="flex: 1; background: #fef3c7; padding: 35px; border-left: 8px solid #d97706; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.08);">
+                    <h3 style="font-size: 16px; margin-bottom: 8px; color: #b45309;"><i class="fa-solid fa-trowel-bricks"></i> Transición de Fases Constructivas</h3>
+                    <p style="margin: 0; font-size: 16px; line-height: 1.7;">Es importante aclarar que los cambios de la fase de demolición a la fase de acabados toman un estimado de <strong>7 a 14 días</strong>. Este lapso es técnicamente requerido y obligatorio para poder ejecutar la construcción y el friso de las paredes de bloques adecuadamente.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide18">
+        <div class="slide-header">
+            <h2 class="slide-title">Plan de Recuperación: Medidas y Soluciones</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div class="two-column">
+                <div>
+                    <h3 style="color: #10b981; margin-bottom: 20px;"><i class="fa-solid fa-rocket"></i> Acciones Inmediatas</h3>
+                    <ul style="font-size: 15px;">
+                        <li><strong>Extensión de Jornada:</strong> Implementación de sobretiempos (horas extra) y trabajo en días feriados/fines de semana.</li>
+                        <li><strong>Personal Foráneo:</strong> Movilización de cuadrillas de albañilería especializada desde otras regiones para suplir la carencia local.</li>
+                        <li><strong>Logística Anticipada:</strong> Procura de arena lavada certificada desde canteras externas al municipio para evitar rechazos.</li>
+                        <li><strong>Paralelismo de Tareas:</strong> Ejecutar instalaciones eléctricas/sanitarias e instalaciones mecanicas en paralelo en alas opuestas simultáneamente.</li>
+                    </ul>
+                </div>
+                <div class="total-box" style="background: #f8fafc; color: #1e3a8a; border: 2px solid #1e3a8a;">
+                    <h3 style="color: #1e3a8a;">Objetivo de Recuperación</h3>
+                    <h1 style="font-size: 50px; color: #1e3a8a;">14 Días</h1>
+                    <p style="color: #64748b; font-weight: bold;">Reducción estimada de la brecha mediante el nuevo cronograma de aceleración.</p>
+                    <div style="background: #1e3a8a; color: white; padding: 10px; border-radius: 5px; margin-top: 15px;">
+                        <i class="fa-solid fa-calendar-check"></i> Nueva Fecha Est. Entrega: <strong>Julio 2026</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide19">
+        <div class="slide-header">
+            <h2 class="slide-title">Requerimientos Críticos a la Inspección</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area">
+            <div class="extras-banner" style="background: #1e3a8a;">
+                <i class="fa-solid fa-hand-holding-hand"></i>
+                <div>
+                    <h3 style="color: white;">Soporte Necesario para el Cumplimiento del Plan</h3>
+                    <p style="color: #cbd5e1;">Para recuperar el tiempo perdido, ALKA requiere el apoyo proactivo del CRP Amuay en los siguientes puntos:</p>
+                </div>
+            </div>
+            <div class="two-column" style="margin-top: 20px;">
+                <div class="reason-card" style="border-left-color: #1e3a8a;">
+                    <div class="num" style="background: #1e3a8a;">A</div>
+                    <div>
+                        <h4>Agilización de Pases</h4>
+                        <p>Garantizar pases con vigencia de 3 meses para evitar interrupciones semanales por renovación.</p>
+                    </div>
+                </div>
+                <div class="reason-card" style="border-left-color: #1e3a8a;">
+                    <div class="num" style="background: #1e3a8a;">B</div>
+                    <div>
+                        <h4>Liberación de Proyectos</h4>
+                        <p>Aprobación final inmediata de los planos de techos y sanitarios para iniciar revestimientos.</p>
+                    </div>
+                </div>
+                <div class="reason-card" style="border-left-color: #1e3a8a;">
+                    <div class="num" style="background: #1e3a8a;">C</div>
+                    <div>
+                        <h4>Cursos H2S</h4>
+                        <p>Registro de cursos H2S adicionales para permitir el ingreso de más personal a áreas restringidas.</p>
+                    </div>
+                </div>
+                <div class="reason-card" style="border-left-color: #1e3a8a;">
+                    <div class="num" style="background: #1e3a8a;">D</div>
+                    <div>
+                        <h4>Flexibilidad de Horarios</h4>
+                        <p>Autorización para salida extendida del personal después de las 7:30 PM (solo para personal calificado).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-container" id="slide20">
+        <div class="slide-header">
+            <h2 class="slide-title">Certificación y Cierre de Reporte</h2>
+            <div class="alka-logo-container"><img src="alka.png" alt="ALKA" class="alka-logo-img"></div>
+        </div>
+        <div class="content-area" style="align-items: center; justify-content: center;">
+            <div class="total-box" style="width: 70%; background: white; border: 2px solid #1e3a8a; color: #1e3a8a;">
+                <i class="fa-solid fa-file-signature" style="font-size: 60px; margin-bottom: 20px;"></i>
+                <h3 style="font-size: 28px; margin-bottom: 15px;">Validez de Información</h3>
+                <p style="font-size: 20px; color: #334155; margin-bottom: 30px;">Se certifica que los datos de avance, novedades y plan de recuperación corresponden a la situación real de la obra:</p>
+                <h1 style="font-size: 64px; color: #1e3a8a; margin: 0;" id="fecha-cierre-final">16 de mayo de 2026</h1>
+                <p style="margin-top: 40px; font-weight: 700; text-transform: uppercase; color: #64748b;">ALKA Remodelaciones - Gerencia de Proyectos</p>
+            </div>
+        </div>
+    </div>
+
+    <button id="prevBtn" class="nav-btn" onclick="changeSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+    <button id="nextBtn" class="nav-btn" onclick="changeSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    <button id="pdfBtn" onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> GENERAR PDF</button>
+    <div id="slideCounter" class="slide-counter">1 / 20</div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide-container');
+        const totalSlides = slides.length;
+        const counter = document.getElementById('slideCounter');
+        
+        function showSlide(index) {
+            if (index >= totalSlides) currentSlide = 0;
+            else if (index < 0) currentSlide = totalSlides - 1;
+            else currentSlide = index;
+
+            slides.forEach(slide => slide.classList.remove('active-slide'));
+            slides[currentSlide].classList.add('active-slide');
+            counter.innerText = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function changeSlide(direction) { showSlide(currentSlide + direction); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') changeSlide(1);
+            else if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
